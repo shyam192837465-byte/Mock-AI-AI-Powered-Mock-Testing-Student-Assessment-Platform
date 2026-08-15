@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Mock AI | Admin Panel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="style.css" rel="stylesheet">
+</head>
+
+<body onload="loadAdminData()">
+
+<div class="portal-container">
+
+<!-- ===================== SIDEBAR ===================== -->
+
+<aside class="sidebar">
+
+<div class="mb-12 px-4 flex items-center gap-3">
+
+<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+<div class="w-6 h-6 bg-violet-600 rounded-sm"></div>
+</div>
+
+<span class="font-bold text-xl">
+Admin Panel
+</span>
+
+</div>
+
+<nav class="flex-1">
+
+<div class="nav-item active"
+onclick="switchAdminTab('admin-overview', this)">
+Overview
+</div>
+
+<div class="nav-item"
+onclick="switchAdminTab('admin-students', this)">
+Student Directory
+</div>
+
+<div class="nav-item"
+onclick="switchAdminTab('admin-exams', this)">
+Exam Controller
+</div>
+
+<div class="nav-item"
+onclick="switchAdminTab('admin-grades', this)">
+Results Console
+</div>
+
+</nav>
+
+<div class="nav-item mt-auto" onclick="logout()">
+Logout
+</div>
+
+</aside>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+
+<main class="main-content">
+
+<!-- HEADER -->
+
+<header class="flex justify-between items-center mb-8">
+
+<div>
+
+<h2 id="admin-header-title"
+class="text-2xl font-bold text-slate-800">
+College Overview
+</h2>
+
+<p class="text-slate-400 text-sm">
+Manage exams, students and mock test results
+</p>
+
+</div>
+
+</header>
+
+<!-- ===================== OVERVIEW ===================== -->
+<div id="admin-overview" class="admin-section active">
+
+    <div class="grid grid-cols-2 gap-6 mb-6">
+
+    <!-- DEPARTMENT GRAPH -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-bold mb-4">
+            Department Performance
+        </h2>
+        <canvas id="deptChart"></canvas>
+    </div>
+
+    <!-- YEAR GRAPH -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-bold mb-4">
+            Year Performance
+        </h2>
+        <canvas id="yearChart"></canvas>
+    </div>
+
+</div>
+
+    <!-- STUDENT RESULT TABLE -->
+
+    <div class="bg-white rounded-2xl shadow p-6 mt-6">
+
+        <h2 class="text-xl font-bold mb-4">
+            Student Results
+        </h2>
+
+        <div id="resultsContainer"></div>
+
+    </div>
+
+</div>
+<!-- ===================== STUDENT DIRECTORY ===================== -->
+
+<div id="admin-students" class="admin-section">
+
+<div class="admin-card">
+
+<h3 class="text-lg font-bold mb-6">
+Student Directory
+</h3>
+
+<div id="studentDirectory"
+class="space-y-10">
+
+<!-- students will load dynamically -->
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================== EXAM CONTROLLER ===================== -->
+
+<div id="admin-exams" class="admin-section">
+
+<div class="grid grid-cols-12 gap-6">
+
+<!-- EXAM CONFIGURATION -->
+
+<div class="col-span-12 lg:col-span-4">
+
+<div class="admin-card">
+
+<h3 class="text-lg font-bold mb-4">
+Exam Configuration
+</h3>
+
+<input id="examTitle"
+type="text"
+placeholder="Exam Title"
+class="admin-input mb-3">
+
+<select id="examDept"
+class="admin-input mb-3 bg-white">
+
+<option value="">Select Department</option>
+
+<option>CSE</option>
+<option>IT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>MECH</option>
+
+</select>
+
+<select id="examYear"
+class="admin-input mb-3 bg-white">
+
+<option value="">Select Year</option>
+
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+
+</select>
+
+<input id="examDuration"
+type="number"
+placeholder="Duration (minutes)"
+class="admin-input mb-3">
+
+<input id="examAttempts"
+type="number"
+placeholder="Maximum Attempts"
+class="admin-input mb-3">
+
+<button onclick="publishExam()"
+class="bg-slate-800 text-white w-full py-3 rounded-xl">
+
+Publish Exam
+
+</button>
+
+</div>
+
+</div>
+
+<!-- QUESTION DESIGNER -->
+
+<div class="col-span-12 lg:col-span-8">
+
+<div class="admin-card">
+
+<h3 class="text-lg font-bold mb-4">
+Question Designer
+</h3>
+
+<textarea id="questionText"
+placeholder="Question text..."
+class="admin-input mb-3 h-24 resize-none"></textarea>
+
+<input id="optionA"
+type="text"
+placeholder="Option A"
+class="admin-input mb-2">
+
+<input id="optionB"
+type="text"
+placeholder="Option B"
+class="admin-input mb-2">
+
+<input id="optionC"
+type="text"
+placeholder="Option C"
+class="admin-input mb-2">
+
+<input id="optionD"
+type="text"
+placeholder="Option D"
+class="admin-input mb-3">
+
+<select id="correctAnswer"
+class="admin-input mb-3 bg-white">
+
+<option value="">Correct Answer</option>
+
+<option value="Option A">Option A</option>
+<option value="Option B">Option B</option>
+<option value="Option C">Option C</option>
+<option value="Option D">Option D</option>
+
+</select>
+
+<button onclick="addQuestion()"
+class="bg-violet-600 text-white px-6 py-2 rounded-xl">
+
+Add Question
+
+</button>
+
+<hr class="my-6">
+
+<h4 class="font-bold mb-3">
+Added Questions
+</h4>
+
+<div id="questionPreview"
+class="space-y-3 max-h-64 overflow-y-auto">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="admin-card mb-6">
+
+<h3 class="text-lg font-bold mb-4">
+AI Mock Test Generator
+</h3>
+
+<input
+id="aiTopic"
+type="text"
+placeholder="Enter Topic (Example: Data Structures - Stack)"
+class="admin-input mb-3">
+
+<input
+id="aiCount"
+type="number"
+placeholder="Number of Questions"
+class="admin-input mb-3">
+
+<select
+id="aiDifficulty"
+class="admin-input mb-3">
+
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+
+</select>
+
+<button
+onclick="generateAIQuestions()"
+class="bg-violet-600 text-white px-6 py-2 rounded-xl">
+
+Generate Questions
+
+</button>
+
+</div>
+<!-- ===================== RESULTS DASHBOARD ===================== -->
+
+<div id="admin-grades" class="admin-section">
+
+<div class="admin-card">
+
+<h3 class="text-lg font-bold mb-6">
+Mock Test Results
+</h3>
+
+<div id="resultsContainer"
+class="space-y-8">
+
+<!-- results load here dynamically -->
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

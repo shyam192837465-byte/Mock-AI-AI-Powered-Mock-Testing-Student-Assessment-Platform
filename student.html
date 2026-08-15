@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock AI | Student Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body onload="loadStudentData()">
+
+<div class="portal-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="mb-12 px-4 flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                <div class="w-6 h-6 bg-violet-600 rounded-sm"></div>
+            </div>
+            <span class="font-bold text-xl">Mock AI</span>
+        </div>
+
+        <nav class="flex-1" id="student-nav">
+            <div class="nav-item active" onclick="switchSection(this, 'courses-section')">Courses</div>
+
+            <!-- ✅ NEW STATIC MOCK TEST TAB -->
+            <div class="nav-item" onclick="switchSection(this, 'mock-section')">Mock Tests</div>
+
+            <div class="nav-item" onclick="switchSection(this, 'results-section')">Results</div>
+            <div class="nav-item" onclick="switchSection(this, 'performance-section')">Performance Tracker</div>
+            <div class="nav-item" onclick="switchSection(this, 'ai-section')">AI Assistant</div>
+        </nav>
+
+        <div class="nav-item mt-auto" onclick="logout()">Logout</div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-slate-800" id="page-title">Student Dashboard</h2>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="font-bold text-sm" id="display-name">User</p>
+                    <p class="text-xs text-gray-400">
+                        Student ID: <span id="student-id-display"></span>
+                    </p>
+                </div>
+                <div class="w-12 h-12 bg-violet-100 rounded-2xl flex items-center justify-center font-bold text-violet-600">
+                    JD
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSES SECTION -->
+        <div id="courses-section" class="dashboard-section active">
+            <div class="bg-white rounded-2xl p-6 shadow">
+                <h3 class="text-xl font-bold">Welcome to Mock AI</h3>
+                <p class="text-gray-500 mt-2">
+                    Go to <b>Mock Tests</b> from sidebar to attend exams assigned to your department & year.
+                </p>
+            </div>
+        </div>
+
+        <!-- ✅ NEW MOCK TEST SECTION -->
+        <div id="mock-section" class="dashboard-section">
+            <div class="bg-white rounded-2xl p-6 shadow">
+                <h3 class="text-xl font-bold mb-4">Available Mock Tests</h3>
+                <div id="mockContainer" class="grid grid-cols-3 gap-6">
+                    <!-- Exams will load here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SECTION -->
+        <div id="results-section" class="dashboard-section">
+            <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden p-6">
+                <h3 class="text-xl font-bold mb-4">Results</h3>
+                <p class="text-gray-500">
+                    Your test history will be displayed here in future upgrades.
+                </p>
+            </div>
+        </div>
+
+        <!-- PERFORMANCE SECTION -->
+        <div id="performance-section" class="dashboard-section">
+            <div class="bg-white p-6 rounded-2xl border border-gray-100">
+                <h3 class="text-xl font-bold mb-4">Performance Tracker</h3>
+                <canvas id="subjectChart"></canvas>
+            </div>
+        </div>
+
+        <!-- AI SECTION -->
+        <div id="ai-section" class="dashboard-section h-full">
+            <div class="bg-white border border-gray-200 rounded-3xl h-[550px] flex flex-col shadow-lg">
+                <div class="px-6 py-4 border-b border-gray-100 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-violet-500 to-fuchsia-500 rounded-full flex items-center justify-center text-white text-lg">
+                        ✨
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Mock AI Assistant</h3>
+                        <p class="text-xs text-green-500 font-bold">● Online</p>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-box">
+                    <div class="message msg-ai">How can I help you study?</div>
+                </div>
+
+                <div class="p-4 border-t bg-gray-50 rounded-b-3xl flex gap-2">
+                    <input id="user-input"
+                           class="flex-1 px-4 py-3 rounded-xl border"
+                           placeholder="Type..."
+                           onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()"
+                            class="bg-violet-600 text-white p-3 rounded-xl">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
